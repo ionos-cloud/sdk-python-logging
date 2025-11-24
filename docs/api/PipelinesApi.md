@@ -1,185 +1,459 @@
-# PipelinesApi
+# ionoscloud_logging.PipelinesApi
 
-All URIs are relative to *https://logging.de-txl.ionos.com*
+All URIs are relative to *https://logging.de-fra.ionos.com*
 
-| Method | HTTP request | Description |
-| ------------- | ------------- | ------------- |
-| [**pipelines_delete**](PipelinesApi.md#pipelines_delete) | **DELETE** /pipelines/{pipelineId} | Delete a pipeline |
-| [**pipelines_find_by_id**](PipelinesApi.md#pipelines_find_by_id) | **GET** /pipelines/{pipelineId} | Fetch a pipeline |
-| [**pipelines_get**](PipelinesApi.md#pipelines_get) | **GET** /pipelines | List pipelines |
-| [**pipelines_key_post**](PipelinesApi.md#pipelines_key_post) | **POST** /pipelines/{pipelineId}/key | Renews the key of a Pipeline |
-| [**pipelines_patch**](PipelinesApi.md#pipelines_patch) | **PATCH** /pipelines/{pipelineId} | Patch a pipeline |
-| [**pipelines_post**](PipelinesApi.md#pipelines_post) | **POST** /pipelines | Create a pipeline |
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**pipelines_delete**](PipelinesApi.md#pipelines_delete) | **DELETE** /pipelines/{pipelineId} | Delete Pipeline
+[**pipelines_find_by_id**](PipelinesApi.md#pipelines_find_by_id) | **GET** /pipelines/{pipelineId} | Retrieve Pipeline
+[**pipelines_get**](PipelinesApi.md#pipelines_get) | **GET** /pipelines | Retrieve all Pipelines
+[**pipelines_patch**](PipelinesApi.md#pipelines_patch) | **PATCH** /pipelines/{pipelineId} | Updates Pipeline
+[**pipelines_post**](PipelinesApi.md#pipelines_post) | **POST** /pipelines | Create Pipeline
 
 
 # **pipelines_delete**
-> Pipeline pipelines_delete(pipeline_id)
+> pipelines_delete(pipeline_id)
 
-Delete a pipeline
+Delete Pipeline
 
-Delete a logging pipeline.
+Deletes the specified Pipeline.
 
 ### Example
 
+* Bearer (JWT) Authentication (tokenAuth):
+
+```python
+import ionoscloud_logging
+from ionoscloud_logging.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://logging.de-fra.ionos.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ionoscloud_logging.Configuration(
+    host = "https://logging.de-fra.ionos.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): tokenAuth
+configuration = ionoscloud_logging.Configuration(
+    token = os.environ["IONOS_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ionoscloud_logging.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ionoscloud_logging.PipelinesApi(api_client)
+    pipeline_id = 'f72521ba-1590-5998-bf96-6eb997a5887d' # str | The ID (UUID) of the Pipeline.
+
+    try:
+        # Delete Pipeline
+        api_instance.pipelines_delete(pipeline_id)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->pipelines_delete: %s\n" % e)
+```
+
+
+
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **pipeline_id** | **str**| The unique ID of the pipeline |  |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pipeline_id** | **str**| The ID (UUID) of the Pipeline. | 
 
 ### Return type
 
-[**Pipeline**](../models/Pipeline.md)
+void (empty response body)
 
 ### Authorization
 
-tokenAuth
+[tokenAuth](../README.md#tokenAuth)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Deleting Pipeline was successful. |  -  |
+**400** | ### Bad Request The request send to the API was malformed.  |  -  |
+**401** | ### Unauthorized The request is missing authorization information or the authorization information provided are expired.  |  -  |
+**403** | ### Not Allowed The user issuing the request does not have the needed permissions.  |  -  |
+**404** | ### Not Found The resource that was requested could not be found.  |  -  |
+**429** | ### Too Many Requests The user has sent too many requests in a given amount of time.  |  -  |
+**500** | ### Internal Server Error An internal error occurred. We apologize for the inconvenience!  |  -  |
+**503** | ### Service Unavailable The server is currently unable to handle the request due to a temporary overloading or maintenance of the server.  |  -  |
+**0** | ### Unexpected Internal Server Error An unexpected internal error occurred. We apologize for the inconvenience!  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **pipelines_find_by_id**
-> Pipeline pipelines_find_by_id(pipeline_id)
+> PipelineRead pipelines_find_by_id(pipeline_id)
 
-Fetch a pipeline
+Retrieve Pipeline
 
-You can retrieve a pipeline by using its ID. This value can be found in the response body when a pipeline is created or when you GET a list of pipelines.
+Returns the Pipeline by ID.
 
 ### Example
 
+* Bearer (JWT) Authentication (tokenAuth):
+
+```python
+import ionoscloud_logging
+from ionoscloud_logging.models.pipeline_read import PipelineRead
+from ionoscloud_logging.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://logging.de-fra.ionos.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ionoscloud_logging.Configuration(
+    host = "https://logging.de-fra.ionos.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): tokenAuth
+configuration = ionoscloud_logging.Configuration(
+    token = os.environ["IONOS_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ionoscloud_logging.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ionoscloud_logging.PipelinesApi(api_client)
+    pipeline_id = 'f72521ba-1590-5998-bf96-6eb997a5887d' # str | The ID (UUID) of the Pipeline.
+
+    try:
+        # Retrieve Pipeline
+        api_response = api_instance.pipelines_find_by_id(pipeline_id)
+        print("The response of PipelinesApi->pipelines_find_by_id:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->pipelines_find_by_id: %s\n" % e)
+```
+
+
+
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **pipeline_id** | **str**| The unique ID of the pipeline |  |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pipeline_id** | **str**| The ID (UUID) of the Pipeline. | 
 
 ### Return type
 
-[**Pipeline**](../models/Pipeline.md)
+[**PipelineRead**](PipelineRead.md)
 
 ### Authorization
 
-tokenAuth
+[tokenAuth](../README.md#tokenAuth)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Getting Pipeline was successful. |  -  |
+**400** | ### Bad Request The request send to the API was malformed.  |  -  |
+**401** | ### Unauthorized The request is missing authorization information or the authorization information provided are expired.  |  -  |
+**403** | ### Not Allowed The user issuing the request does not have the needed permissions.  |  -  |
+**404** | ### Not Found The resource that was requested could not be found.  |  -  |
+**429** | ### Too Many Requests The user has sent too many requests in a given amount of time.  |  -  |
+**500** | ### Internal Server Error An internal error occurred. We apologize for the inconvenience!  |  -  |
+**503** | ### Service Unavailable The server is currently unable to handle the request due to a temporary overloading or maintenance of the server.  |  -  |
+**0** | ### Unexpected Internal Server Error An unexpected internal error occurred. We apologize for the inconvenience!  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **pipelines_get**
-> PipelineListResponse pipelines_get(limit=limit, offset=offset, order_by=order_by)
+> PipelineReadList pipelines_get(offset=offset, limit=limit, order_by=order_by)
 
-List pipelines
+Retrieve all Pipelines
 
-Retrieves a list of all logging pipelines.
+This endpoint enables retrieving all Pipelines using
+pagination and optional filters.
+
 
 ### Example
 
+* Bearer (JWT) Authentication (tokenAuth):
+
+```python
+import ionoscloud_logging
+from ionoscloud_logging.models.pipeline_read_list import PipelineReadList
+from ionoscloud_logging.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://logging.de-fra.ionos.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ionoscloud_logging.Configuration(
+    host = "https://logging.de-fra.ionos.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): tokenAuth
+configuration = ionoscloud_logging.Configuration(
+    token = os.environ["IONOS_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ionoscloud_logging.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ionoscloud_logging.PipelinesApi(api_client)
+    offset = 0 # int | The first element (of the total list of elements) to include in the response. Use this parameter together with the limit for pagination. (optional) (default to 0)
+    limit = 100 # int | The maximum number of elements to return. Use this parameter together with the offset for pagination. (optional) (default to 100)
+    order_by = -createdDate # str | The field to order the results by. If not provided, the results will be ordered by the default field. (optional) (default to -createdDate)
+
+    try:
+        # Retrieve all Pipelines
+        api_response = api_instance.pipelines_get(offset=offset, limit=limit, order_by=order_by)
+        print("The response of PipelinesApi->pipelines_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->pipelines_get: %s\n" % e)
+```
+
+
+
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **limit** | **int**| the maximum number of elements to return (use together with offset for pagination). Default to 100 | [optional] [default to 0] |
-| **offset** | **int**| the first element (of the total list of elements) to include in the response (use together with limit for pagination). Default to 0 | [optional] [default to 0] |
-| **order_by** | **str**| Sorts the results alphanumerically in ascending order based on the specified property | [optional]  |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **offset** | **int**| The first element (of the total list of elements) to include in the response. Use this parameter together with the limit for pagination. | [optional] [default to 0]
+ **limit** | **int**| The maximum number of elements to return. Use this parameter together with the offset for pagination. | [optional] [default to 100]
+ **order_by** | **str**| The field to order the results by. If not provided, the results will be ordered by the default field. | [optional] [default to -createdDate]
 
 ### Return type
 
-[**PipelineListResponse**](../models/PipelineListResponse.md)
+[**PipelineReadList**](PipelineReadList.md)
 
 ### Authorization
 
-tokenAuth
+[tokenAuth](../README.md#tokenAuth)
 
 ### HTTP request headers
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
-# **pipelines_key_post**
-> PipelinesKeyPost200Response pipelines_key_post(pipeline_id)
+### HTTP response details
 
-Renews the key of a Pipeline
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Returned all requested Pipelines successfully.  |  -  |
+**400** | ### Bad Request The request send to the API was malformed.  |  -  |
+**401** | ### Unauthorized The request is missing authorization information or the authorization information provided are expired.  |  -  |
+**403** | ### Not Allowed The user issuing the request does not have the needed permissions.  |  -  |
+**429** | ### Too Many Requests The user has sent too many requests in a given amount of time.  |  -  |
+**500** | ### Internal Server Error An internal error occurred. We apologize for the inconvenience!  |  -  |
+**503** | ### Service Unavailable The server is currently unable to handle the request due to a temporary overloading or maintenance of the server.  |  -  |
+**0** | ### Unexpected Internal Server Error An unexpected internal error occurred. We apologize for the inconvenience!  |  -  |
 
-Generates a new key for a pipeline invalidating the old one. The key is used for authentication when sending logs (Shared_Key parameter in the context of fluent-bit).
-
-### Example
-
-### Parameters
-
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **pipeline_id** | **str**| The unique ID of the pipeline |  |
-
-### Return type
-
-[**PipelinesKeyPost200Response**](../models/PipelinesKeyPost200Response.md)
-
-### Authorization
-
-tokenAuth
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **pipelines_patch**
-> Pipeline pipelines_patch(pipeline_id, pipeline)
+> PipelineRead pipelines_patch(pipeline_id, pipeline_patch)
 
-Patch a pipeline
+Updates Pipeline
 
-Patch attributes of a logging pipeline.
+Changes Pipeline with the provided ID.
+Values provides will replace the existing data.
+
 
 ### Example
 
+* Bearer (JWT) Authentication (tokenAuth):
+
+```python
+import ionoscloud_logging
+from ionoscloud_logging.models.pipeline_patch import PipelinePatch
+from ionoscloud_logging.models.pipeline_read import PipelineRead
+from ionoscloud_logging.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://logging.de-fra.ionos.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ionoscloud_logging.Configuration(
+    host = "https://logging.de-fra.ionos.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): tokenAuth
+configuration = ionoscloud_logging.Configuration(
+    token = os.environ["IONOS_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ionoscloud_logging.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ionoscloud_logging.PipelinesApi(api_client)
+    pipeline_id = 'f72521ba-1590-5998-bf96-6eb997a5887d' # str | The ID (UUID) of the Pipeline.
+    pipeline_patch = ionoscloud_logging.PipelinePatch() # PipelinePatch | patch Pipeline
+
+    try:
+        # Updates Pipeline
+        api_response = api_instance.pipelines_patch(pipeline_id, pipeline_patch)
+        print("The response of PipelinesApi->pipelines_patch:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->pipelines_patch: %s\n" % e)
+```
+
+
+
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **pipeline_id** | **str**| The unique ID of the pipeline |  |
-| **pipeline** | [**PipelinePatch**](../models/PipelinePatch.md)| The modified pipeline. |  |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pipeline_id** | **str**| The ID (UUID) of the Pipeline. | 
+ **pipeline_patch** | [**PipelinePatch**](PipelinePatch.md)| patch Pipeline | 
 
 ### Return type
 
-[**Pipeline**](../models/Pipeline.md)
+[**PipelineRead**](PipelineRead.md)
 
 ### Authorization
 
-tokenAuth
+[tokenAuth](../README.md#tokenAuth)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Pipeline successfully updated. |  -  |
+**400** | ### Bad Request The request send to the API was malformed.  |  -  |
+**401** | ### Unauthorized The request is missing authorization information or the authorization information provided are expired.  |  -  |
+**403** | ### Not Allowed The user issuing the request does not have the needed permissions.  |  -  |
+**404** | ### Not Found The resource that was requested could not be found.  |  -  |
+**409** | ### Conflict The UUID is already taken by another party, follow the guides to generate UUIDs uniquely.  |  -  |
+**415** | ### Unsupported Media Type The request has an unsupported media type.  |  -  |
+**422** | ### Unprocessable Entity The request was well-formed but was unable to be followed due to semantic errors.  |  -  |
+**429** | ### Too Many Requests The user has sent too many requests in a given amount of time.  |  -  |
+**500** | ### Internal Server Error An internal error occurred. We apologize for the inconvenience!  |  -  |
+**503** | ### Service Unavailable The server is currently unable to handle the request due to a temporary overloading or maintenance of the server.  |  -  |
+**0** | ### Unexpected Internal Server Error An unexpected internal error occurred. We apologize for the inconvenience!  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **pipelines_post**
-> Pipeline pipelines_post(pipeline)
+> PipelineRead pipelines_post(pipeline_create)
 
-Create a pipeline
+Create Pipeline
 
-Creates a new logging pipeline.
+Creates a new Pipeline.
+
+The full Pipeline needs to be provided to create the object.
+Optional data will be filled with defaults or left empty.
+
 
 ### Example
 
+* Bearer (JWT) Authentication (tokenAuth):
+
+```python
+import ionoscloud_logging
+from ionoscloud_logging.models.pipeline_create import PipelineCreate
+from ionoscloud_logging.models.pipeline_read import PipelineRead
+from ionoscloud_logging.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://logging.de-fra.ionos.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ionoscloud_logging.Configuration(
+    host = "https://logging.de-fra.ionos.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): tokenAuth
+configuration = ionoscloud_logging.Configuration(
+    token = os.environ["IONOS_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with ionoscloud_logging.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ionoscloud_logging.PipelinesApi(api_client)
+    pipeline_create = ionoscloud_logging.PipelineCreate() # PipelineCreate | Pipeline to create.
+
+    try:
+        # Create Pipeline
+        api_response = api_instance.pipelines_post(pipeline_create)
+        print("The response of PipelinesApi->pipelines_post:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PipelinesApi->pipelines_post: %s\n" % e)
+```
+
+
+
 ### Parameters
 
-| Name | Type | Description  | Notes |
-| ------------- | ------------- | ------------- | ------------- |
-| **pipeline** | [**PipelineCreate**](../models/PipelineCreate.md)| The pipeline to be created. |  |
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pipeline_create** | [**PipelineCreate**](PipelineCreate.md)| Pipeline to create. | 
 
 ### Return type
 
-[**Pipeline**](../models/Pipeline.md)
+[**PipelineRead**](PipelineRead.md)
 
 ### Authorization
 
-tokenAuth
+[tokenAuth](../README.md#tokenAuth)
 
 ### HTTP request headers
 
  - **Content-Type**: application/json
  - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Pipeline successfully created. |  -  |
+**400** | ### Bad Request The request send to the API was malformed.  |  -  |
+**401** | ### Unauthorized The request is missing authorization information or the authorization information provided are expired.  |  -  |
+**403** | ### Not Allowed The user issuing the request does not have the needed permissions.  |  -  |
+**415** | ### Unsupported Media Type The request has an unsupported media type.  |  -  |
+**422** | ### Unprocessable Entity The request was well-formed but was unable to be followed due to semantic errors.  |  -  |
+**429** | ### Too Many Requests The user has sent too many requests in a given amount of time.  |  -  |
+**500** | ### Internal Server Error An internal error occurred. We apologize for the inconvenience!  |  -  |
+**503** | ### Service Unavailable The server is currently unable to handle the request due to a temporary overloading or maintenance of the server.  |  -  |
+**0** | ### Unexpected Internal Server Error An unexpected internal error occurred. We apologize for the inconvenience!  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
