@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.0-beta.1"
+__version__ = "2.0.0"
 
 # import apis into sdk package
 from ionoscloud_logging.api.central_api import CentralApi

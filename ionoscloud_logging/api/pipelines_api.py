@@ -46,7 +46,7 @@ class PipelinesApi:
     def pipelines_delete(
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -122,7 +122,7 @@ class PipelinesApi:
     def pipelines_delete_with_http_info(
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -198,7 +198,7 @@ class PipelinesApi:
     def pipelines_delete_without_preload_content(
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -284,7 +284,10 @@ class PipelinesApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
@@ -337,7 +340,7 @@ class PipelinesApi:
     def pipelines_find_by_id(
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -414,7 +417,7 @@ class PipelinesApi:
     def pipelines_find_by_id_with_http_info(
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -491,7 +494,7 @@ class PipelinesApi:
     def pipelines_find_by_id_without_preload_content(
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -578,7 +581,10 @@ class PipelinesApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
@@ -633,7 +639,7 @@ class PipelinesApi:
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="The first element (of the total list of elements) to include in the response. Use this parameter together with the limit for pagination.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The maximum number of elements to return. Use this parameter together with the offset for pagination.")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="The field to order the results by. If not provided, the results will be ordered by the default field.")] = None,
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -717,7 +723,7 @@ class PipelinesApi:
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="The first element (of the total list of elements) to include in the response. Use this parameter together with the limit for pagination.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The maximum number of elements to return. Use this parameter together with the offset for pagination.")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="The field to order the results by. If not provided, the results will be ordered by the default field.")] = None,
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -801,7 +807,7 @@ class PipelinesApi:
         offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="The first element (of the total list of elements) to include in the response. Use this parameter together with the limit for pagination.")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="The maximum number of elements to return. Use this parameter together with the offset for pagination.")] = None,
         order_by: Annotated[Optional[StrictStr], Field(description="The field to order the results by. If not provided, the results will be ordered by the default field.")] = None,
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -895,7 +901,10 @@ class PipelinesApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
@@ -959,7 +968,7 @@ class PipelinesApi:
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
         pipeline_patch: Annotated[Optional[PipelinePatch], Field(description="patch Pipeline")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1043,7 +1052,7 @@ class PipelinesApi:
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
         pipeline_patch: Annotated[Optional[PipelinePatch], Field(description="patch Pipeline")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1127,7 +1136,7 @@ class PipelinesApi:
         self,
         pipeline_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the Pipeline.")],
         pipeline_patch: Annotated[Optional[PipelinePatch], Field(description="patch Pipeline")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1221,7 +1230,10 @@ class PipelinesApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
@@ -1289,7 +1301,7 @@ class PipelinesApi:
     def pipelines_post(
         self,
         pipeline_create: Annotated[Optional[PipelineCreate], Field(description="Pipeline to create.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1367,7 +1379,7 @@ class PipelinesApi:
     def pipelines_post_with_http_info(
         self,
         pipeline_create: Annotated[Optional[PipelineCreate], Field(description="Pipeline to create.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1445,7 +1457,7 @@ class PipelinesApi:
     def pipelines_post_without_preload_content(
         self,
         pipeline_create: Annotated[Optional[PipelineCreate], Field(description="Pipeline to create.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1533,7 +1545,10 @@ class PipelinesApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[

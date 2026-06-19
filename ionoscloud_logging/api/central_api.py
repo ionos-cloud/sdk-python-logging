@@ -45,7 +45,7 @@ class CentralApi:
     def central_find_by_id(
         self,
         central_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the CentralLogging.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -122,7 +122,7 @@ class CentralApi:
     def central_find_by_id_with_http_info(
         self,
         central_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the CentralLogging.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -199,7 +199,7 @@ class CentralApi:
     def central_find_by_id_without_preload_content(
         self,
         central_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the CentralLogging.")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -286,7 +286,10 @@ class CentralApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
@@ -338,7 +341,7 @@ class CentralApi:
     @validate_call
     def central_get(
         self,
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -410,7 +413,7 @@ class CentralApi:
     @validate_call
     def central_get_with_http_info(
         self,
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -482,7 +485,7 @@ class CentralApi:
     @validate_call
     def central_get_without_preload_content(
         self,
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -564,7 +567,10 @@ class CentralApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
@@ -616,7 +622,7 @@ class CentralApi:
         self,
         central_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the CentralLogging.")],
         central_logging_ensure: Annotated[Optional[CentralLoggingEnsure], Field(description="update CentralLogging")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -701,7 +707,7 @@ class CentralApi:
         self,
         central_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the CentralLogging.")],
         central_logging_ensure: Annotated[Optional[CentralLoggingEnsure], Field(description="update CentralLogging")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -786,7 +792,7 @@ class CentralApi:
         self,
         central_id: Annotated[Optional[StrictStr], Field(description="The ID (UUID) of the CentralLogging.")],
         central_logging_ensure: Annotated[Optional[CentralLoggingEnsure], Field(description="update CentralLogging")],
-        query_params: Annotated[Optional[List[Tuple[str, str]]], Field(description="Query parameters to be sent on the request.")] = None,
+        query_params: Annotated[Optional[Union[Dict[str, str], List[Tuple[str, str]]]], Field(description="Query parameters to be sent on the request.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -881,7 +887,10 @@ class CentralApi:
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
         if query_params is not None:
-            _query_params = query_params
+            if isinstance(query_params, dict):
+                _query_params = list(query_params.items())
+            else:
+                _query_params = list(query_params)
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[

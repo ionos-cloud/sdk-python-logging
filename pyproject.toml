@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "ionoscloud_logging"
-version = "2.0.0-beta.1"
+version = "2.0.0"
 description = "IONOS Logging Service REST API"
 authors = ["OpenAPI Generator Community <team@openapitools.org>"]
 license = "NoLicense"
